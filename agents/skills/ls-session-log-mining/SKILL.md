@@ -3,7 +3,7 @@
 **Use when:** asked to mine session logs, or when looking for recurring problems worth
 turning into durable guidance. This is periodic maintenance, not per-session work.
 
-Session logs record everything that happened over the life of a branch, including the
+Session logs record everything that happened over the life of a task, including the
 wrong turns. That makes them the only place where two things are written down: what
 misled you while debugging, and what a review let through that turned out to be a bug.
 Mining recovers those without anyone having to remember them.
@@ -24,7 +24,7 @@ Three categories, and nothing else:
   do not belong here.
 
 Do not summarize the work itself. "Implemented the parser" is not a finding, and a pass
-that returns a narrative of the branch has failed.
+that returns a narrative of the task has failed.
 
 ## Pass 1: read each log
 
@@ -38,8 +38,10 @@ line:
 Find the logs that need mining:
 
 ```
-grep -L '^\[last mined' agents/cache/session-*.md   # never mined
-head -n 1 agents/cache/session-*.md                 # when each was last mined
+# never mined
+grep -rL --include='*.md' --exclude-dir=scratch '^\[last mined' agents/cache/
+# when each was last mined
+grep -r --include='*.md' --exclude-dir=scratch '^\[last mined' agents/cache/
 ```
 
 A log needs mining if it has no marker, or if it has entries dated after the marker.
@@ -60,7 +62,7 @@ Do this pass yourself, not in a subagent — it is the part that needs judgment,
 needs all the findings at once.
 
 Compare findings across logs and look for recurrence. A pitfall that appeared once was
-a bad day; the same pitfall in three branches is a property of the codebase, and that
+a bad day; the same pitfall in three tasks is a property of the codebase, and that
 distinction is the whole point of the second pass. Group findings that are the same
 underlying problem described differently, and note how many logs each came from.
 

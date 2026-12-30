@@ -24,7 +24,12 @@ agents/
 ├── agent-instructions.md        the primary instructions
 ├── personal-context.example.md  template for per-developer preferences
 ├── personal-context.md          per-developer preferences (gitignored)
-├── cache/                       session logs (gitignored)
+├── cache/                       session logs, by kind of work (gitignored)
+│   ├── dev/<branch>.md          development
+│   ├── review/pr-<number>.md    pull request reviews
+│   ├── support/<ticket>.md      support tickets
+│   ├── design/<topic>.md        technical problems, before any code
+│   └── scratch/                 throwaway files
 ├── resources/                   frequently accessed reference material
 │   ├── philosophy.md
 │   └── debugging-pitfalls.md
@@ -92,7 +97,7 @@ you work, and each has a mechanism that fills it.
   codebase-specific and is meant to be written by you.
 
 The session log mining skill exists to drive the first two: it reads back over what
-actually went wrong on past branches and proposes entries, so neither directory depends
+actually went wrong on past tasks and proposes entries, so neither directory depends
 on anyone maintaining a list by hand.
 
 ## Decisions you may want to revise
@@ -125,6 +130,14 @@ boundaries.
 customization real rather than advisory. It also means anything in the primary
 instructions can be locally disabled by the person the instructions apply to. If you
 need something to hold for everyone, this is not the place to enforce it.
+
+**Session logs are split into four categories.** The table under Session Logs in
+`agents/agent-instructions.md` has `dev/`, `review/`, `support/`, and `design/`. Keep the
+ones that match the work you do and drop the rest. `support/` is the one most likely to
+go: it assumes a ticket board such as Jira, which many projects don't have, but where
+there is one, keeping tickets apart from development is well worth it. The other three
+are generic enough to suit most projects. Rename them or add your own if your work
+divides differently.
 
 **Nothing is registered with the harness.** Skills are found through a table in the
 instructions file, not through a harness-native mechanism, so they work identically
