@@ -56,6 +56,7 @@ This table is expected to be modified per codebase.
 | `review/pr-<number>.md` | Reviewing a pull request as its own task. | "Could we please pick up the review of #12" |
 | `support/<ticket>.md` | Support tickets. `MARK-123` stands for a Jira ticket in the project `MARK`. | "Could we look at the latest response on MARK-123?" |
 | `design/<topic>.md` | Talking through a technical problem before any code is written, beyond quick experiments. | "Help me work out what to propose for the storage migration" |
+| `meetings/<meeting>/` | Preparing for a meeting, taking notes in it, and wrapping it up. The meeting skills describe the files. | "I'm heading into the platform sync, take notes" |
 
 Throwaway files go in `agents/cache/scratch/`, not alongside the logs.
 
@@ -247,6 +248,8 @@ will not be found.
 | Skill | Use When |
 | --- | --- |
 | [`skills/ls-gh/SKILL.md`](skills/ls-gh/SKILL.md) | Any interaction with GitHub: pull requests, issues, comments, reviews, checks, or the GitHub API. Includes writing PR descriptions and review comments. |
+| [`skills/ls-meeting-notes/SKILL.md`](skills/ls-meeting-notes/SKILL.md) | Taking notes during a meeting, or wrapping one up afterwards. |
+| [`skills/ls-meeting-prep/SKILL.md`](skills/ls-meeting-prep/SKILL.md) | Preparing for an upcoming meeting: the user's talking points, an agenda, or what to raise. |
 | [`skills/ls-review/SKILL.md`](skills/ls-review/SKILL.md) | Reviewing a diff: a chunk review during implementation, a holistic branch or PR review, or any request to review code. Also when deciding what to do with a review's findings. |
 | [`skills/ls-session-log-mining/SKILL.md`](skills/ls-session-log-mining/SKILL.md) | Mining session logs for recurring debugging pitfalls and review misses worth turning into durable guidance. |
 

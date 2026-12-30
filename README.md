@@ -29,12 +29,15 @@ agents/
 │   ├── review/pr-<number>.md    pull request reviews
 │   ├── support/<ticket>.md      support tickets
 │   ├── design/<topic>.md        technical problems, before any code
+│   ├── meetings/<meeting>/      context, prep docs, and notes for each meeting
 │   └── scratch/                 throwaway files
 ├── resources/                   frequently accessed reference material
 │   ├── philosophy.md
 │   └── debugging-pitfalls.md
 └── skills/
     ├── ls-gh/                   GitHub CLI usage
+    ├── ls-meeting-notes/        live meeting notes and wrap-up
+    ├── ls-meeting-prep/         preparing for a meeting
     ├── ls-review/               diff review, with triggered checks
     │   ├── match_checks.py
     │   └── checks/
@@ -66,21 +69,21 @@ Carry over everything except two directories' contents:
   demonstrate the check format, and it only means anything alongside `philosophy.md`.
 
 Everything else transfers as-is and works immediately: the three entry stubs,
-`agents/agent-instructions.md`, the personal context example, and all three skills.
+`agents/agent-instructions.md`, the personal context example, and all the skills.
 
 One thing to fix after copying: remove the Resources table rows in
 `agents/agent-instructions.md` for the documents you did not bring. An index pointing at
 a file that is not there is worse than an empty table — an agent will go looking for it.
 
 **Pick a prefix that fits your project.** The skills here are prefixed `ls-` (for this
-repo, `ls-agent-tools`). Choose your own logical prefix and rename the three skill
-directories to match — updating their table rows in `agents/agent-instructions.md`, the
-path examples inside each skill, the cross-references between skills and resource docs,
-and this README's structure tree. `grep -rn skills/` finds them all. The prefix is not decoration: nothing here
-is registered with a harness, so a bare name like `review` handed to a harness's skill
-loader fuzzy-matches a *built-in* (Claude Code ships a `code-review`) and silently runs
-the wrong thing. A distinctive per-project prefix keeps your skills from colliding with
-whatever built-ins your harness provides.
+repo, `ls-agent-tools`). Choose your own logical prefix and rename the skill directories
+to match — updating their table rows in `agents/agent-instructions.md`, the path
+examples inside each skill, the cross-references between skills and resource docs, and
+this README's structure tree. `grep -rnw ls agents/ README.md` finds them all. The
+prefix is not decoration: nothing here is registered with a harness, so a bare name like
+`review` handed to a harness's skill loader fuzzy-matches a *built-in* (Claude Code
+ships a `code-review`) and silently runs the wrong thing. A distinctive per-project
+prefix keeps your skills from colliding with whatever built-ins your harness provides.
 
 ## What to populate
 
@@ -131,13 +134,20 @@ customization real rather than advisory. It also means anything in the primary
 instructions can be locally disabled by the person the instructions apply to. If you
 need something to hold for everyone, this is not the place to enforce it.
 
-**Session logs are split into four categories.** The table under Session Logs in
-`agents/agent-instructions.md` has `dev/`, `review/`, `support/`, and `design/`. Keep the
-ones that match the work you do and drop the rest. `support/` is the one most likely to
-go: it assumes a ticket board such as Jira, which many projects don't have, but where
-there is one, keeping tickets apart from development is well worth it. The other three
-are generic enough to suit most projects. Rename them or add your own if your work
-divides differently.
+**Session logs are split into five categories.** The table under Session Logs in
+`agents/agent-instructions.md` has `dev/`, `review/`, `support/`, `design/`, and
+`meetings/`. Keep the ones that match the work you do and drop the rest. If you drop
+`meetings/`, drop the two meeting skills and their rows in the Skills table with it.
+`support/` is the one most likely to go: it assumes a ticket board such as Jira, which
+many projects don't have, but where there is one, keeping tickets apart from development
+is well worth it. The others are generic enough to suit most projects. Rename them or
+add your own if your work divides differently.
+
+**Meeting skills don't track people.** They know who attends a meeting, but not who those
+people are. If it matters whether a change of mind came from a teammate or from whoever
+makes the call, which it often does in a management role, keep a short context file per
+person. `agents/personal-context.example.md` has a People section to copy. It is optional,
+and the meeting skills work without it.
 
 **Nothing is registered with the harness.** Skills are found through a table in the
 instructions file, not through a harness-native mechanism, so they work identically
