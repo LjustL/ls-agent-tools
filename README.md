@@ -131,6 +131,14 @@ customization real rather than advisory. It also means anything in the primary
 instructions can be locally disabled by the person the instructions apply to. If you
 need something to hold for everyone, this is not the place to enforce it.
 
+**Session logs are split into four categories.** The table under Session Logs in
+`agents/agent-instructions.md` has `dev/`, `review/`, `support/`, and `design/`. Keep the
+ones that match the work you do and drop the rest. `support/` is the one most likely to
+go: it assumes a ticket board such as Jira, which many projects don't have, but where
+there is one, keeping tickets apart from development is well worth it. The other three
+are generic enough to suit most projects. Rename them or add your own if your work
+divides differently.
+
 **Nothing is registered with the harness.** Skills are found through a table in the
 instructions file, not through a harness-native mechanism, so they work identically
 everywhere. The cost is that you give up harness-native features — Claude Code's
