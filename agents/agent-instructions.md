@@ -87,7 +87,9 @@ judgment.
 Two categories of work are expected to go through a subagent rather than being done
 inline:
 
-- **Review.** The author and the reviewer must not share context. See the review skill.
+- **Review.** Every change gets one, however small, including changes to documentation
+  and instructions. The author and the reviewer must not share context. See the review
+  skill.
 - **Non-trivial debugging.**
 
 **Delegating a debugging task.** Give the subagent only verified facts and ask it to
@@ -164,11 +166,12 @@ boundaries are also the review boundaries, so they determine what each reviewer 
 **3. Per chunk, repeat implement → test → review.** Once a chunk's tests pass, dispatch
 a subagent to review that chunk's diff.
 
-- Clean review: proceed to the next chunk.
-- Findings: implement the fixes, run the tests again, and dispatch a fresh review.
+- No substantive findings: proceed to the next chunk, even if the review listed nits.
+- Substantive findings: implement the fixes, run the tests again, and dispatch a fresh
+  review.
 
-Repeat until the review comes back clean. Do not start the next chunk on top of an
-unresolved finding.
+"Acting on a review" in the review skill defines which findings are substantive. Do not
+start the next chunk on top of an unresolved one.
 
 ### Committing
 
@@ -244,7 +247,7 @@ will not be found.
 | Skill | Use When |
 | --- | --- |
 | [`skills/ls-gh/SKILL.md`](skills/ls-gh/SKILL.md) | Any interaction with GitHub: pull requests, issues, comments, reviews, checks, or the GitHub API. Includes writing PR descriptions and review comments. |
-| [`skills/ls-review/SKILL.md`](skills/ls-review/SKILL.md) | Reviewing a diff: a chunk review during implementation, a holistic branch or PR review, or any request to review code. |
+| [`skills/ls-review/SKILL.md`](skills/ls-review/SKILL.md) | Reviewing a diff: a chunk review during implementation, a holistic branch or PR review, or any request to review code. Also when deciding what to do with a review's findings. |
 | [`skills/ls-session-log-mining/SKILL.md`](skills/ls-session-log-mining/SKILL.md) | Mining session logs for recurring debugging pitfalls and review misses worth turning into durable guidance. |
 
 Read the whole `SKILL.md` before acting on it, along with any supplemental files it
