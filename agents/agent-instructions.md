@@ -45,9 +45,23 @@ This section is expected to be modified per codebase.
 
 ## Session Logs
 
-Session state lives in `agents/cache/session-$(git branch --show-current).md`. The
-`agents/cache/` directory is gitignored and holds continuity across sessions for a
-given task.
+Session state lives in `agents/cache/`, in a subfolder for the kind of work. The
+directory is gitignored and holds continuity across sessions for a given task.
+
+This table is expected to be modified per codebase.
+
+| Log | Use For | Example Request |
+| --- | --- | --- |
+| `dev/<branch>.md` | Development, including reviews of your own chunks. Replace `/` in branch names with `-`. | "Let's continue this development where we left off yesterday" |
+| `review/pr-<number>.md` | Reviewing a pull request as its own task. | "Could we please pick up the review of #12" |
+| `support/<ticket>.md` | Support tickets. `MARK-123` stands for a Jira ticket in the project `MARK`. | "Could we look at the latest response on MARK-123?" |
+| `design/<topic>.md` | Talking through a technical problem before any code is written, beyond quick experiments. | "Help me work out what to propose for the storage migration" |
+
+Throwaway files go in `agents/cache/scratch/`, not alongside the logs.
+
+**Choosing.** Pick the log from the user's first message, and keep it for the session
+unless the user asks for a change. When one kind of work leads to another, such as a
+ticket that becomes a fix, give the new work its own log and link the two to each other.
 
 Maintaining this log is your responsibility. Nothing enforces it.
 
@@ -55,7 +69,7 @@ Maintaining this log is your responsibility. Nothing enforces it.
 at the end — a turn that is interrupted must still leave usable state behind. Record
 what was done, what was decided, and what is still open.
 
-**Reading.** When picking up work on a branch, the session log tells you where you and
+**Reading.** When picking up existing work, the session log tells you where you and
 the user left off. **The first read must be the entire file**, so that decisions
 already made are not missed and not relitigated. After that first full read, grepping
 and skimming are fine.

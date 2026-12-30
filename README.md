@@ -24,7 +24,7 @@ agents/
 ├── agent-instructions.md        the primary instructions
 ├── personal-context.example.md  template for per-developer preferences
 ├── personal-context.md          per-developer preferences (gitignored)
-├── cache/                       session logs (gitignored)
+├── cache/                       session logs by kind of work, and scratch files (gitignored)
 ├── resources/                   frequently accessed reference material
 │   ├── philosophy.md
 │   └── debugging-pitfalls.md
@@ -92,7 +92,7 @@ you work, and each has a mechanism that fills it.
   codebase-specific and is meant to be written by you.
 
 The session log mining skill exists to drive the first two: it reads back over what
-actually went wrong on past branches and proposes entries, so neither directory depends
+actually went wrong on past tasks and proposes entries, so neither directory depends
 on anyone maintaining a list by hand.
 
 ## Decisions you may want to revise

@@ -27,7 +27,7 @@ How I want to be worked with.
 
 Where to work, and what to work with.
 
-- Scratch files, throwaway scripts, and intermediate output go in `agents/cache/`. Not
+- Scratch files, throwaway scripts, and intermediate output go in `agents/cache/scratch/`. Not
   `/tmp`, and not the repo root.
 - Use `conda` for virtual environments. Don't create a `venv/` or install into the
   system Python.
