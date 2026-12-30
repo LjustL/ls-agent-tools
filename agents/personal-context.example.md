@@ -57,9 +57,9 @@ Who I work with, so that meeting notes make sense later.
   lasting.
 - Use it to weigh what people say. Say Sam wanted to ship Friday last week and wants to
   hold this week. If Sam is an engineer on the feature, that is an opinion to talk
-  through. If Sam runs releases, the date moved.
-- If you don't know who someone is, ask me during the wrap-up. Don't guess a role from
-  what they said.
+  through. If Sam runs releases, the date has probably moved.
+- If you don't know who someone is, ask me during prep or the wrap-up, not mid-meeting.
+  Don't guess a role from what they said.
 
 ## Workflow overrides
 
