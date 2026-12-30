@@ -143,6 +143,12 @@ many projects don't have, but where there is one, keeping tickets apart from dev
 is well worth it. The others are generic enough to suit most projects. Rename them or
 add your own if your work divides differently.
 
+**Meeting skills don't track people.** They know who attends a meeting, but not who those
+people are. If it matters whether a change of mind came from a teammate or from whoever
+makes the call, which it often does in a management role, keep a short context file per
+person. `agents/personal-context.example.md` has a People section to copy. It is optional,
+and the meeting skills work without it.
+
 **Nothing is registered with the harness.** Skills are found through a table in the
 instructions file, not through a harness-native mechanism, so they work identically
 everywhere. The cost is that you give up harness-native features — Claude Code's

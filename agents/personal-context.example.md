@@ -47,6 +47,20 @@ time to rediscover.
   looks wrong is probably the fixture, not a bug.
 - `rg` is available; `ag` is not.
 
+## People
+
+Who I work with, so that meeting notes make sense later.
+
+- Keep `agents/cache/people/<name>/context.md` for people I meet with regularly: their
+  role, what they own, and what they get to decide. Read it for the usual attendees when
+  prepping for a meeting or starting notes, and update it when you learn something
+  lasting.
+- Use it to weigh what people say. Say Sam wanted to ship Friday last week and wants to
+  hold this week. If Sam is an engineer on the feature, that is an opinion to talk
+  through. If Sam runs releases, the date moved.
+- If you don't know who someone is, ask me during the wrap-up. Don't guess a role from
+  what they said.
+
 ## Workflow overrides
 
 Deliberate contradictions of the primary instructions.
