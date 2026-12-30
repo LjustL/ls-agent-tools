@@ -24,7 +24,12 @@ agents/
 ├── agent-instructions.md        the primary instructions
 ├── personal-context.example.md  template for per-developer preferences
 ├── personal-context.md          per-developer preferences (gitignored)
-├── cache/                       session logs by kind of work, and scratch files (gitignored)
+├── cache/                       session logs, by kind of work (gitignored)
+│   ├── dev/<branch>.md          development
+│   ├── review/pr-<number>.md    pull request reviews
+│   ├── support/<ticket>.md      support tickets
+│   ├── design/<topic>.md        technical problems, before any code
+│   └── scratch/                 throwaway files
 ├── resources/                   frequently accessed reference material
 │   ├── philosophy.md
 │   └── debugging-pitfalls.md
