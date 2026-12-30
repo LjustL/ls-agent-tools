@@ -1,7 +1,8 @@
 # Skill: Review
 
 **Use when:** reviewing a diff — a chunk review during the implementation cycle, a
-holistic review of a branch or PR, or any request to review code.
+holistic review of a branch or PR, or any request to review code. Also when deciding
+what to do with a review's findings.
 
 ## Fresh eyes are required
 
@@ -67,11 +68,35 @@ as a result. Findings must be grounded in what you read, per the "When in Doubt"
 section of the primary instructions — verify by reading the code, do not report what
 would be a problem if some unverified assumption held.
 
+List nits separately from findings. A finding is substantive: left alone, the code would
+behave wrongly, a rule in the instructions would be broken, or someone following the text
+would do the wrong thing. Anything else is a nit.
+
 A clean review is a valid and useful result. Say so plainly. Do not manufacture minor
 findings to demonstrate that the review happened.
 
 If the review is posted anywhere outside the session, it carries the attribution
 signature from the primary instructions.
+
+## Acting on a review
+
+This part is for an agent that dispatched a review of its own changes. When the user asked
+for a review of existing work, such as someone else's pull request, report the findings
+and change nothing.
+
+Whether to review is not a judgment call; what to do with the results is.
+
+- **Substantive findings:** fix them without asking the user first, then dispatch a fresh
+  review of the fix. If you disagree with a finding, or the fix would reverse something
+  the user decided, raise it with them instead.
+- **Nits:** take the ones worth having and leave the rest. Nits, and edits that only
+  address nits, do not call for another review.
+
+Stop when a review has no substantive findings. Do not keep going until one has nothing
+to say: a reviewer can always find something, and rounds of rewording that change nothing
+are wasted. This matters most for prose, where there is little besides wording to find.
+
+Tell the user what you fixed and which nits you left.
 
 ## Adding a check
 
