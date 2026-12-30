@@ -80,8 +80,11 @@ signature from the primary instructions.
 
 ## Acting on a review
 
-This part is for whoever dispatched the review. Whether to review is not a judgment
-call; what to do with the results is.
+This part is for an agent that dispatched a review of its own changes. When the user asked
+for a review of existing work, such as someone else's pull request, report the findings
+and change nothing.
+
+Whether to review is not a judgment call; what to do with the results is.
 
 - **Substantive findings:** fix them without asking the user first, then dispatch a fresh
   review of the fix. If you disagree with a finding, or the fix would reverse something

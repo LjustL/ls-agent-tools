@@ -88,8 +88,8 @@ Two categories of work are expected to go through a subagent rather than being d
 inline:
 
 - **Review.** Every change gets one, however small, including changes to documentation
-  and instructions. The author and the reviewer must not share context. See the review
-  skill.
+  and instructions. The only exception is an edit that just addresses a review's nits.
+  The author and the reviewer must not share context. See the review skill.
 - **Non-trivial debugging.**
 
 **Delegating a debugging task.** Give the subagent only verified facts and ask it to
@@ -170,7 +170,7 @@ a subagent to review that chunk's diff.
 - Substantive findings: implement the fixes, run the tests again, and dispatch a fresh
   review.
 
-"Acting on a review" in the review skill defines which findings are substantive. Do not
+The review skill defines which findings are substantive and how to act on them. Do not
 start the next chunk on top of an unresolved one.
 
 ### Committing
