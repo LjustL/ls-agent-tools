@@ -59,9 +59,10 @@ This table is expected to be modified per codebase.
 
 Throwaway files go in `agents/cache/scratch/`, not alongside the logs.
 
-**Choosing.** Pick the log from the user's first message, and keep it for the session
-unless the user asks for a change. When one kind of work leads to another, such as a
-ticket that becomes a fix, give the new work its own log and link the two to each other.
+**Choosing.** Pick the log from the user's first message. If you then create or switch to
+another branch for the work, use that branch's log. When one kind of work leads to
+another, such as a ticket that becomes a fix, start a new log for the new work and link
+the two to each other. Otherwise, keep the same log unless the user asks for a change.
 
 Maintaining this log is your responsibility. Nothing enforces it.
 
