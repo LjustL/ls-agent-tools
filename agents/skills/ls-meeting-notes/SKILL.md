@@ -62,4 +62,5 @@ Settle these with the user. Never fill in an owner, a date, or a decision yourse
 user does not know either, record it as open.
 
 Then finish the notes file, with the decisions, action items, and open questions gathered
-at the top, and update `context.md` if something lasting changed.
+at the top. Update `context.md` if something lasting changed, or create it if the meeting
+still has none.

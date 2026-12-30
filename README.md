@@ -76,14 +76,14 @@ One thing to fix after copying: remove the Resources table rows in
 a file that is not there is worse than an empty table — an agent will go looking for it.
 
 **Pick a prefix that fits your project.** The skills here are prefixed `ls-` (for this
-repo, `ls-agent-tools`). Choose your own logical prefix and rename the skill
-directories to match — updating their table rows in `agents/agent-instructions.md`, the
-path examples inside each skill, the cross-references between skills and resource docs,
-and this README's structure tree. `grep -rn skills/` finds them all. The prefix is not decoration: nothing here
-is registered with a harness, so a bare name like `review` handed to a harness's skill
-loader fuzzy-matches a *built-in* (Claude Code ships a `code-review`) and silently runs
-the wrong thing. A distinctive per-project prefix keeps your skills from colliding with
-whatever built-ins your harness provides.
+repo, `ls-agent-tools`). Choose your own logical prefix and rename the skill directories
+to match — updating their table rows in `agents/agent-instructions.md`, the path
+examples inside each skill, the cross-references between skills and resource docs, and
+this README's structure tree. `grep -rnw ls agents/ README.md` finds them all. The
+prefix is not decoration: nothing here is registered with a harness, so a bare name like
+`review` handed to a harness's skill loader fuzzy-matches a *built-in* (Claude Code
+ships a `code-review`) and silently runs the wrong thing. A distinctive per-project
+prefix keeps your skills from colliding with whatever built-ins your harness provides.
 
 ## What to populate
 
@@ -137,11 +137,11 @@ need something to hold for everyone, this is not the place to enforce it.
 **Session logs are split into five categories.** The table under Session Logs in
 `agents/agent-instructions.md` has `dev/`, `review/`, `support/`, `design/`, and
 `meetings/`. Keep the ones that match the work you do and drop the rest. If you drop
-`meetings/`, drop the two meeting skills with it. `support/` is the one most likely to
-go: it assumes a ticket board such as Jira, which many projects don't have, but where
-there is one, keeping tickets apart from development is well worth it. The others
-are generic enough to suit most projects. Rename them or add your own if your work
-divides differently.
+`meetings/`, drop the two meeting skills and their rows in the Skills table with it.
+`support/` is the one most likely to go: it assumes a ticket board such as Jira, which
+many projects don't have, but where there is one, keeping tickets apart from development
+is well worth it. The others are generic enough to suit most projects. Rename them or
+add your own if your work divides differently.
 
 **Nothing is registered with the harness.** Skills are found through a table in the
 instructions file, not through a harness-native mechanism, so they work identically
