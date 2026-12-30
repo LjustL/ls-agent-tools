@@ -35,13 +35,14 @@ line:
 [last mined 2026-09-07]
 ```
 
-Find the logs that need mining:
+Find the logs that need mining. Meeting files are not mined; they record discussions, not
+debugging or reviews.
 
 ```
 # never mined
-grep -rL --include='*.md' --exclude-dir=scratch '^\[last mined' agents/cache/
+grep -rL --include='*.md' --exclude-dir=scratch --exclude-dir=meetings '^\[last mined' agents/cache/
 # when each was last mined
-grep -r --include='*.md' --exclude-dir=scratch '^\[last mined' agents/cache/
+grep -r --include='*.md' --exclude-dir=scratch --exclude-dir=meetings '^\[last mined' agents/cache/
 ```
 
 A log needs mining if it has no marker, or if it has entries dated after the marker.
