@@ -45,8 +45,10 @@ way.
   is unclear, record it as written and raise it in the wrap-up.
 - **Mark decisions and action items as they come up,** with an owner and a date if they
   were given.
-- **Answer questions quickly.** When the user asks something, they need it now: give the
-  answer in a line, from what you have or a fast lookup. If you do not know, say so.
+- **Answer questions correctly, in a line.** If you do not have the answer at hand, look
+  it up. A minute or two is fine: the user can tell the room they are checking, and keep
+  sending notes for you to record afterwards. Say you do not know only when the answer is
+  not something you can find out.
 
 ## Wrap-up
 
